@@ -52,9 +52,15 @@ export const AuthProvider = ({ children }) => {
 
     // Login
     const login = async (email, password) => {
-        const response = await api.post('/auth/signin', { email, password });
+        const response = await api.post('/auth/signin', {
+            email,
+            password
+        });
 
-        const { token: newToken, user: loggedInUser } = response.data;
+        const {
+            token: newToken,
+            user: loggedInUser
+        } = response.data;
 
         localStorage.setItem('token', newToken);
 
@@ -66,7 +72,11 @@ export const AuthProvider = ({ children }) => {
 
     // Signup
     const signup = async (name, email, password) => {
-        const response = await api.post('/auth/signup', { name, email, password });
+        const response = await api.post('/auth/signup', {
+            name,
+            email,
+            password
+        });
 
         return response.data;
     };
@@ -75,7 +85,7 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         try {
             if (token) {
-                await api.get('/auth/signout');
+                await api.post('/auth/signout');
             }
         } catch (error) {
             console.error('Logout request failed:', error);

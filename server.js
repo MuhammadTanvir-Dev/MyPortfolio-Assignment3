@@ -30,6 +30,13 @@ app.get('/', (req, res) => {
     res.send('Welcome to My Portfolio Application API!');
 });
 
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'API is running successfully'
+    });
+});
+
 // Start server after database connection
 const startServer = async () => {
     try {

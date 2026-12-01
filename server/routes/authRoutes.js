@@ -19,9 +19,9 @@ router.post('/signup', signup);
 router.post('/signin', signin);
 
 // Signout
-router.get('/signout', signout);
+router.post('/signout', signout);
 
-// Protected test route
+// Protected user route
 router.get('/protected', requireSignin, (req, res) => {
     res.status(200).json({
         message: 'Welcome! You have accessed a protected route.',
@@ -29,7 +29,7 @@ router.get('/protected', requireSignin, (req, res) => {
     });
 });
 
-// Admin-only test route
+// Admin-only route
 router.get('/admin', requireSignin, requireAdmin, (req, res) => {
     res.status(200).json({
         message: 'Welcome Admin! You have administrator access.',
